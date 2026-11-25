@@ -1,0 +1,29 @@
+{
+  "id": "card_03_airspace_2025",
+  "title": "Repeated drone airspace incursions: how does the response ladder behave?",
+  "date_range": "2025-11-20 to 2025-12-10",
+  "background": "During Russian attacks on Ukraine, drones repeatedly cross into Moldovan airspace. Moldova must respond without being drawn into escalation. IMPORTANT: incursions are scripted background events injected by White. Red never controls or chooses them.",
+  "initial_state": {
+    "airspace": "Open, with temporary closures when drones detected",
+    "diplomacy": "Ambassadors previously summoned; diplomats expelled by both sides earlier in 2025",
+    "regional": "NATO member Romania scrambles jets"
+  },
+  "actors": ["Hybrid Adversary Cell", "Moldovan Government", "EU Delegation", "White Cell"],
+  "red_menu": ["R01","R02","R03","R09"],
+  "blue_menu": ["B01","B02","B03","B05","B08","B09"],
+  "scripted_events": [
+    {"turn": 1, "event": "Several drones enter airspace; debris lands on a house"},
+    {"turn": 3, "event": "Another incursion; airspace briefly closed"},
+    {"turn": 5, "event": "Third incursion within days"}
+  ],
+  "real_outcome": {
+    "summary": "Moldova summoned the Russian ambassador and displayed the debris, closed airspace temporarily, and publicly framed the incidents as intimidation. Russia's ambassador criticized Chisinau. Incursions continued into 2026 with no military escalation by Moldova.",
+    "escalation_level_observed": "blue stayed at diplomatic level (about 2); no kinetic response"
+  },
+  "sources": [
+    "https://www.themoscowtimes.com/2025/11/26/russian-ambassador-slams-authorities-in-moldova-after-being-summoned-over-drone-incursion-a91249/pdf",
+    "https://kyivindependent.com/russian-drone-violated-moldovan-airspace-during-10-hour-attack-on-kyiv-chisinau-says",
+    "https://kyivindependent.com/moldovas-foreign-ministry-confronts-russian-ambassador-with-drone-that-violated-countrys-airspace/"
+  ],
+  "data_slices": ["ACLED: Moldova drone/airspace events, 2025-11 to 2025-12"]
+}

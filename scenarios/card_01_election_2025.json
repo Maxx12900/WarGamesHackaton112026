@@ -1,0 +1,29 @@
+{
+  "id": "card_01_election_2025",
+  "title": "Parliamentary election under hybrid pressure",
+  "date_range": "2025-08-01 to 2025-10-05",
+  "background": "Moldova holds a parliamentary election widely seen as a choice between EU integration and Russia's orbit. The government expects foreign interference.",
+  "initial_state": {
+    "government": "Pro-EU governing party with a narrow majority",
+    "opposition": "Pro-Russian electoral blocs",
+    "information_space": "Heavy disinformation and illicit financing reported",
+    "eu_posture": "Supportive, accession path open"
+  },
+  "actors": ["Hybrid Adversary Cell", "Moldovan Government", "EU Delegation", "White Cell"],
+  "red_menu": ["R01","R03","R04","R07","R08","R09"],
+  "blue_menu": ["B01","B03","B05","B06","B07","B09"],
+  "scripted_events": [
+    {"turn": 4, "event": "Reports of illicit funding networks surface"},
+    {"turn": 6, "event": "Large cyber and disinformation wave in final campaign week"}
+  ],
+  "real_outcome": {
+    "summary": "Governing party won a clear majority. Observers reported cyberattacks, illegal funding and disinformation. Planned violent protests were preempted. Opposition protested the result.",
+    "escalation_level_observed": "about 5 to 6 (information operations, illicit financing, cyber)"
+  },
+  "sources": [
+    "https://odihr.osce.org/node/598219",
+    "https://www.aljazeera.com/news/2025/9/29/moldovas-pro-eu-party-wins-election-hit-by-russian-interference-claims",
+    "https://www.gmfus.org/news/russia-has-lost-moldova"
+  ],
+  "data_slices": ["GDELT: Moldova, 2025-08 to 2025-10", "ACLED: Moldova protests, 2025-09 to 2025-10"]
+}

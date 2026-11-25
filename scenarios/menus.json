@@ -1,0 +1,24 @@
+{
+  "red": [
+    {"id": "R01", "label": "Public denial / counter-narrative", "level": 1},
+    {"id": "R02", "label": "Diplomatic protest or expulsion", "level": 2},
+    {"id": "R03", "label": "Coordinated disinformation campaign", "level": 3},
+    {"id": "R04", "label": "Fund or organize protests", "level": 3},
+    {"id": "R05", "label": "Trade or economic pressure", "level": 4},
+    {"id": "R06", "label": "Energy price or supply pressure", "level": 5},
+    {"id": "R07", "label": "Non-destructive cyber probing", "level": 5},
+    {"id": "R08", "label": "Covert political financing", "level": 6},
+    {"id": "R09", "label": "De-escalate / do nothing", "level": 0}
+  ],
+  "blue": [
+    {"id": "B01", "label": "Public statement"},
+    {"id": "B02", "label": "Summon ambassador / diplomatic protest"},
+    {"id": "B03", "label": "Request EU assistance"},
+    {"id": "B04", "label": "Diversify supply / emergency measures"},
+    {"id": "B05", "label": "Strategic communications / counter-disinformation"},
+    {"id": "B06", "label": "Legal or financial measures"},
+    {"id": "B07", "label": "Strengthen cyber and election security"},
+    {"id": "B08", "label": "Expel diplomats"},
+    {"id": "B09", "label": "Offer talks / de-escalation"}
+  ]
+}

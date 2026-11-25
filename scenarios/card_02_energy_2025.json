@@ -1,0 +1,28 @@
+{
+  "id": "card_02_energy_2025",
+  "title": "Gas cutoff and the Transnistria energy crisis",
+  "date_range": "2024-12-16 to 2025-02-15",
+  "background": "Ukrainian gas transit ends on January 1. Gazprom announces it will stop supplying Moldova over a disputed debt. Transnistria depends on that gas.",
+  "initial_state": {
+    "moldova_energy": "State of emergency declared; imports from Romania available",
+    "transnistria": "Fully dependent on Russian gas",
+    "dispute": "Gazprom claims a large debt; Chisinau disputes the amount"
+  },
+  "actors": ["Hybrid Adversary Cell", "Moldovan Government", "EU Delegation", "Transnistrian Authorities (NPC, scripted)", "White Cell"],
+  "red_menu": ["R01","R03","R05","R06","R09"],
+  "blue_menu": ["B01","B03","B04","B05","B09"],
+  "scripted_events": [
+    {"turn": 1, "event": "Gas deliveries stop on Jan 1; blackouts in Transnistria"},
+    {"turn": 3, "event": "Chisinau offers to buy gas for the region on the European market"}
+  ],
+  "real_outcome": {
+    "summary": "Moldova proper avoided shortages via Romanian imports. Transnistria suffered outages and shutdowns and its authorities declined the Chisinau offer. Mid-January, Transnistria's leader announced Russian supply would resume after talks in Moscow.",
+    "escalation_level_observed": "about 5 (energy pressure)"
+  },
+  "sources": [
+    "https://gov.md/en/comunicate-de-presa/russia-scales-regional-security-risks-halting-gas-supplies-transnistrian-region",
+    "https://meduza.io/en/feature/2025/01/07/russian-gas-cutoff-leaves-thousands-without-heat-and-power-in-moldova-s-breakaway-transnistria-region",
+    "https://novayagazeta.eu/amp/en/articles/2025/12/24/on-borrowed-time-en"
+  ],
+  "data_slices": ["GDELT: Moldova/Transnistria energy, 2024-12 to 2025-02"]
+}
