@@ -2,3 +2,5 @@
 logs/
 .venv/
 __pycache__/
+snowglobe-fork/models/
+snowglobe-fork/**/__pycache__/

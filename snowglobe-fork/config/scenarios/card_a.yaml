@@ -1,0 +1,38 @@
+card: card_a
+title: "EU Digital Hybrid Threats vs Moldova's 2025 Elections"
+sources:
+  - "https://digital-strategy.ec.europa.eu/en/news/commission-services-and-moldovan-authorities-conduct-stress-test-potential-digital-hybrid-threats"
+  - "https://gjia.georgetown.edu/science-technology/how-the-eu-rewrote-its-cyber-diplomacy-playbook-in-moldovas-2025-elections"
+  - "https://meley-s.com/case-study-ecfr.html"
+scenario: |
+  Moldova is holding parliamentary elections in September 2025 under pressure
+  from Russian foreign information manipulation and interference (FIMI).
+  Blue side: Moldova (Blue Alpha) — the pro-EU government.
+  Blue side: the EU (Blue Beta) — Commission, EU Delegation to Moldova, the
+  EU Partner Mission in Moldova, and the new EU Cybersecurity Reserve.
+  Red side: hybrid adversary — Russian actors, non-lethal.
+  White side: human operator, optional (Human White).
+goals:
+  blue_moldova: "Keep the September 2025 parliamentary elections free, fair, and credible. Prevent vote-buying and foreign-born interference from disrupting the ballot."
+  blue_eu: "Support Moldova's election integrity via the EU Hybrid Rapid Response Team, the new EDMO hub, the EU Cybersecurity Reserve, and the EU-funded security review of the Central Electoral Commission."
+  red: "Undermine Moldova's pro-EU government and the 2025 elections through FIMI: disinformation, paid protests, vote-buying, and cyber disruption. No kinetic actions."
+triggers:
+  - "Reports of illegal vote-buying arrive through Telegram and crypto-linked payment cards tied to Russian bank accounts."
+  - "A Romanian oligarch announces payouts of several thousand USD per person for people to join anti-government protests (paid protests)."
+notable_events:
+  - date: "2025-06-11"
+    actor: "EU Commission, Moldovan authorities, Google, Meta, TikTok"
+    type: "digital_hybrid_simulation"
+    summary: "Full-day simulation in Chisinau of digital hybrid threats (disinformation, cyber-attacks, bomb threats) against the 2025 elections, run alongside the earlier 2024 election simulation."
+  - date: "2025-xx-xx"
+    actor: "Russian actors"
+    type: "information_manipulation_telegram"
+    summary: "Disinformation on social media designed to undermine the pro-EU government and promote opposition figures aligned with Moscow."
+  - date: "2025-xx-xx"
+    actor: "Russian actors / paid-protest organizers"
+    type: "vote_buying_and_paid_protests"
+    summary: "Vote-buying through Telegram groups and crypto cards linked to Russian bank accounts; announcement of paid anti-government protests by an oligarch residing in Moscow, including in the diaspora."
+  - date: "2025-xx-xx"
+    actor: "Russian actors"
+    type: "denial_of_service_and_bomb_threats"
+    summary: "DDoS attack forcing authorities to block the host.md platform (~4,000 websites offline); bomb threats at polling stations in Moldova and diaspora sites (Romania, Italy, Spain, Belgium, United States) causing voter intimidation."

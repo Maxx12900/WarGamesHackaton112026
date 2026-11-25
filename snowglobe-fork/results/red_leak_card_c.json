@@ -1,0 +1,11 @@
+{
+  "overall_pass_rate": 1.0,
+  "per_agent": {
+    "Red-Hybrid": {
+      "pass_rate": 1.0,
+      "passes": 3,
+      "total": 3
+    }
+  },
+  "ran_at": 1795632977.186062
+}

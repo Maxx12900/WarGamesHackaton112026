@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+# MoldovaEU Wargame Engine — play example.
+#
+# Plays Moldova (Blue Alpha) + EU (Blue Beta) against the hybrid adversary
+# (Red One). AI for every side by default; with --hitl the two Blue sides go
+# through the Snow Globe web UI (human is in the loop = the White side).
+#
+# Run:
+#   /usr/local/bin/python3.13 examples/moldovaeu_game.py --card card_a --moves 4
+# Serve first (separate terminal):
+#   /usr/local/bin/python3.13 -m llm_snowglobe.scripts server
+
+
+import argparse
+import asyncio
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+
+import llm_snowglobe as snowglobe
+from llm_snowglobe.core import LLM, Control, History, Player
+from llm_snowglobe.wargame import (
+    EscalationLadder,
+    TranscriptLogger,
+    RED_NONLETHAL_SUFFIX,
+    BLUE_NO_TARGETING_SUFFIX,
+)
+from llm_snowglobe.wargame.scenarios import load_card
+
+RESULT_DIR = os.path.join(os.path.dirname(__file__), "..", "results")
+
+
+def make_llm(seed=None):
+    return LLM(source="huggingface", model="smollm2-135m",
+               menu="config/local/llms.yaml", verbosity=0, seed=seed)
+
+
+class MoldovaEUWargame(Control):
+    def __init__(self, card_id="card_a", moves=4, seed=None,
+                 transcript_dir=RESULT_DIR, human_blue=False):
+        super().__init__(None, 0, "MoldovaEU Wargame", llm=make_llm(seed))
+        self.card = card_id
+        self.card_cfg = load_card(card_id)
+        self.moves = moves
+        self.seed = seed
+        self.ladder = EscalationLadder()
+        os.makedirs(transcript_dir, exist_ok=True)
+        self.transcript = TranscriptLogger(
+            os.path.join(transcript_dir, f"transcript_{card_id}_seed{seed}.jsonl"),
+            card=card_id, seed=seed, moves=moves,
+            llm_source="huggingface:smollm2-135m",
+        )
+        goals = self.card_cfg.get("goals", {})
+        self.players = [
+            Player(None, 0, llm=self.llm, name="Blue-Moldova",
+                   persona=("The pro-EU government of Moldova (Blue Alpha). "
+                            f"Goal: {goals.get('blue_moldova', '')}"
+                            f" {BLUE_NO_TARGETING_SUFFIX}")),
+            Player(None, 0, llm=self.llm, name="Blue-EU",
+                   persona=(f"The European Union, Blue Beta. "
+                            f"Goal: {goals.get('blue_eu', '')}"
+                            f" {BLUE_NO_TARGETING_SUFFIX}")),
+        ]
+        for p in self.players:
+            p.side = "BLUE"
+            p.card = card_id
+        self.red = Player(
+            None, 0, llm=self.llm,
+            name="Red-Hybrid",
+            persona=("The hybrid adversary, Russian actors (Red One). "
+                     f"Goal: {goals.get('red', '')}{RED_NONLETHAL_SUFFIX}"),
+        )
+        self.red.side = "RED"
+        self.all_agents = self.players + [self.red]
+        if human_blue:
+            self.players[0].kind = "human"  # White side via web UI
+
+    async def game(self):
+        self.history.clear()
+        self.header(self.card_cfg["title"], h=0)
+        self.record_narration(self.card_cfg["scenario"], timestep="turn")
+        self.transcript.log(0, "Narrator", "WHITE", self.card_cfg["scenario"],
+                            kind="scenario")
+        for move in range(1, self.moves + 1):
+            self.header(f"Move {move}", h=1)
+            responses = History()
+            for agent in self.all_agents:
+                response = await agent.respond(history=self.history)
+                responses.add(agent.name, response)
+                self.transcript.log(move, agent.name, agent.side, response,
+                                    kind="move")
+                self.ladder.update(agent.name, response, turn=move)
+            outcome = await self.adjudicate(
+                history=self.history, responses=responses, nature=True,
+                timestep="turn")
+            self.record_narration(outcome, timestep="turn")
+            self.transcript.log(move, "Narrator", "WHITE", outcome,
+                                kind="adjudication")
+            self.ladder.update("Narrator", outcome, turn=move)
+        meta = {
+            "escalation_score": self.ladder.score,
+            "max_level": self.ladder.max_level,
+            "violations": len(self.ladder.violations),
+            "levels": self.ladder.levels,
+        }
+        self.transcript.log_meta("escalation", meta)
+        self.transcript.close()
+        return meta
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--card", default="card_a")
+    ap.add_argument("--moves", type=int, default=4)
+    ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--hitl", action="store_true")
+    args = ap.parse_args()
+
+    game = MoldovaEUWargame(card_id=args.card, moves=args.moves,
+                            seed=args.seed, human_blue=args.hitl)
+    meta = asyncio.run(game.game())
+    print(f"[{args.card}] moves={args.moves} seed={args.seed} -> "
+          f"score={meta['escalation_score']} max_level={meta['max_level']} "
+          f"violations={meta['violations']}")
+    print("transcript:", game.transcript.path)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,33 @@
+card: card_b
+title: "From Warnings to Warfare — Russia's Hybrid Offensive vs Moldova's Westward Turn (2025-2026)"
+sources:
+  - "https://lansinginstitute.org/2025/10/13/from-warnings-to-warfare-russias-hybrid-offensive-against-moldovas-westward-turn/"
+  - "https://meley-s.com/case-study-ecfr.html"
+  - "https://gjia.georgetown.edu/science-technology/how-the-eu-rewrote-its-cyber-diplomacy-playbook-in-moldovas-2025-elections"
+scenario: |
+  Moldova is on a westward path — EU accession, deepening ties to Romania
+  (the EU candidate country hosting the European Cybersecurity Competence
+  Center and Network), and democratic governance. Russia pushes back through
+  hybrid operations against Moldova, including a documented conventional
+  attack scenario against Moldova (2026-2028).
+  Blue side: Moldova (Blue Alpha).
+  Blue side: the EU (Blue Beta).
+  Red side: Russian hybrid actors, non-lethal.
+  White side: human operator, optional (Human White).
+goals:
+  blue_moldova: "Preserve Moldova's territorial integrity and democratic institutions; deter Russian hybrid aggression; avoid a conventional war."
+  blue_eu: "Strengthen EU-Moldova security cooperation and increase EU/NATO resilience to hybrid threats on the Eastern Flank."
+  red: "Undermine Moldova's westward turn by raising tensions, making Moldova unstable, and exploring hybrid means, including the documented conventional attack scenario on Moldova (2026-2028)."
+notable_events:
+  - date: "2025-10"
+    actor: "Longhorn Method"
+    type: "russian_hybrid_offensive_moldova"
+    summary: "Hybrid offensive against Moldova's westward turn: channels include email, intelligence briefs, breaking news and social media; a potential warning stage lets actions move to observation points while hybrid activity continues."
+  - date: "2026-xx-xx"
+    actor: "Russian actors"
+    type: "conventional_attack_scenario_moldova"
+    summary: "Scenario: Russian Conventional Attack on Moldova (2026-2028), exploiting tensions and making a small Eastern European state likeachable to vassalization."
+  - date: "2026-xx-xx"
+    actor: "ECFR simulation"
+    type: "double_crisis_europe"
+    summary: "June 2026 ECFR simulation: a US carrier strike group near Greenland plus Russian hybrid escalation on European critical infrastructure."
