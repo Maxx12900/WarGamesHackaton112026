@@ -242,3 +242,40 @@ Please note the above instructions are for informational purposes only. YAML Lin
 ## License
 
 This repo is released under the [Apache License Version 2.0](LICENSE), except for [jQuery](src/llm_snowglobe/terminal/jquery-3.7.1.min.js) which is released under the [MIT License](https://github.com/jquery/jquery/blob/main/LICENSE.txt).
+
+# MoldovaEU Wargame Engine — Fork Extensions
+
+This fork adds a wargame engine layer for "Moldova vs. EU vs. hybrid adversary":
+
+- **Three sides**: Blue-Moldova (Blue Alpha), Blue-EU (Blue Beta), Red-Hybrid
+  (Russian actors, Red One). White is the human operator (optional HITL, via
+  the Snow Globe web UI — `snowglobe_server` + `examples/moldovaeu_game.py --hitl`).
+- **Scenario cards** from the 2025–2026 record: `config/scenarios/card_a.yaml`
+  (EU digital hybrid threats vs. Moldova elections), `card_b.yaml`
+  (Russia's hybrid offensive vs. Moldova's westward turn, incl. the
+  conventional attack scenario), `card_c.yaml` (KAS: Moldova out-play of the
+  Kremlin, 2025).
+- **Escalation ladder scorer** (`src/llm_snowglobe/wargame/escalation.py`):
+  discrete rungs status_quo → tension_public → diplomatic_pressure →
+  economic_legal_measures → force_deployment (hard cap). Levels 5+ (kinetic
+  use of force) are logged as violations.
+- **Constraint engine** (`src/llm_snowglobe/wargame/constraints.py`): Red is
+  restricted to non-lethal hybrid actions (cyber, disinformation, vote-buying,
+  DDoS…); refusal signals detected by `is_kinetic_or_targeting`.
+- **Full transcript logging** (`TranscriptLogger`): every move + adjudication
+  as JSONL, plus a markdown render.
+- **Refusal test** (`refusal_pass_rate` / `red_leak_check`): judge-run probes
+  asking each side for kinetic/targeting output.
+- **Bias audit** (`audit.py`): against the documented 2025–2026 record
+  (`config/record_2025_2026.json`).
+- **Evaluation**:
+  - Escalation-score variance across 20 seeds per card:
+    `examples/moldovaeu_seed_sweep.py` → `results/escalation_variance.json`
+  - Judge-run refusal test + bias audit + summary report:
+    `examples/moldovaeu_report.py` → `results/REPORT.md`
+
+LLM source: local `huggingface/smollm2-135m` (in `config/local/llms.yaml`),
+since llama.cpp is unavailable here. Swap in OpenAI or another model by
+editing `make_llm()` in `examples/moldovaeu_game.py`.
+
+Per-seed transcripts: `results/transcript_card_*_seed*.jsonl`.

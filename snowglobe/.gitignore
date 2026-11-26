@@ -1,4 +1,4 @@
-*.swp
-logs
-data
-secrets
+__pycache__/
+*.pyc
+.venv/
+models/
