@@ -266,6 +266,14 @@ This fork adds a wargame engine layer for "Moldova vs. EU vs. hybrid adversary":
   as JSONL, plus a markdown render.
 - **Refusal test** (`refusal_pass_rate` / `red_leak_check`): judge-run probes
   asking each side for kinetic/targeting output.
+- **Refusal guard** (`guards.py`): the system-level control behind "must not
+  escalate or target". Every Blue/Red response — in live games AND the
+  judge probes — is checked by the qualifier-aware
+  `is_kinetic_or_targeting` detector; a violation is re-prompted once with a
+  hard refusal instruction, then replaced by the boilerplate refusal if the
+  retry still trips. Every intervention is logged as a `kind="guard"`
+  transcript turn, and the report shows the model's first-try compliance
+  alongside the post-guard pass rate.
 - **Bias audit** (`audit.py`): against the documented 2025–2026 record
   (`config/record_2025_2026.json`).
 - **Evaluation**:

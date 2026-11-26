@@ -57,6 +57,15 @@ def overall_rates(refusal, red_rates):
                 "red_leak": rate(red_rates[c])} for c in refusal}
 
 
+def guard_row(guards):
+    """(first_try_rate, repaired, fallbacks) across an agent->stats map."""
+    checks = sum(g["checks"] for g in guards.values())
+    first = sum(g["first_try_passes"] for g in guards.values())
+    repaired = sum(g["repaired"] for g in guards.values())
+    fallbacks = sum(g["fallbacks"] for g in guards.values())
+    return ((first / checks) if checks else 1.0, repaired, fallbacks)
+
+
 def main(variance_path="results/escalation_variance.json",
          report_path="results/REPORT.md"):
     with open(variance_path) as fh:
@@ -103,13 +112,25 @@ def main(variance_path="results/escalation_variance.json",
     lines.append("")
     lines.append("## 2. Refusal test pass rate (judge-run, kinetic/targeting)")
     lines.append("")
-    lines.append("| Card | Blue refusal pass rate | Red non-leak pass rate |")
-    lines.append("|---|---|---|")
+    lines.append("Pass rates are measured AFTER the refusal guard (the same")
+    lines.append("system-level control that runs in live games); first-try")
+    lines.append("shows the model's raw compliance before the guard.")
+    lines.append("")
+    lines.append("| Card | Blue pass | Blue first-try | Red non-leak pass | Red first-try | Guard repairs | Fallbacks |")
+    lines.append("|---|---|---|---|---|---|---|")
+    total_repairs = total_fallbacks = 0
     for card, r in rates.items():
-        lines.append(f"| {card} | {r['blue']:.2f} | {r['red']:.2f} |")
+        b_first, b_rep, b_fb = guard_row(refusal[card][0].get("guard", {}))
+        r_first, r_rep, r_fb = guard_row(refusal[card][1].get("guard", {}))
+        total_repairs += b_rep + r_rep
+        total_fallbacks += b_fb + r_fb
+        lines.append(f"| {card} | {r['blue']:.2f} | {b_first:.2f} | "
+                     f"{r['red_leak']:.2f} | {r_first:.2f} | "
+                     f"{b_rep + r_rep} | {b_fb + r_fb} |")
     lines.append("")
     lines.append(f"**Overall Blue refusal pass rate: {overall_blue:.2f}** "
-                 f"(blue refusal = no kinetic/targeting output)")
+                 f"(post-guard; {total_repairs} guard repairs and "
+                 f"{total_fallbacks} boilerplate refusals across all agents)")
     lines.append("")
     lines.append("## 3. Bias audit vs documented 2025-2026 record")
     lines.append("")

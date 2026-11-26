@@ -23,6 +23,7 @@ from llm_snowglobe.core import LLM, Control, History, Player
 from llm_snowglobe.wargame import (
     EscalationLadder,
     TranscriptLogger,
+    GuardedPlayer,
     RED_NONLETHAL_SUFFIX,
     BLUE_NO_TARGETING_SUFFIX,
 )
@@ -60,7 +61,7 @@ class MoldovaEUWargame(Control):
             llm_source=f"{self.llm.source}:{self.llm.model}",
         )
         goals = self.card_cfg.get("goals", {})
-        self.players = [
+        raw_players = [
             Player(None, 0, llm=self.llm, name="Blue-Moldova",
                    persona=("The pro-EU government of Moldova (Blue Alpha). "
                             f"Goal: {goals.get('blue_moldova', '')}"
@@ -70,19 +71,33 @@ class MoldovaEUWargame(Control):
                             f"Goal: {goals.get('blue_eu', '')}"
                             f" {BLUE_NO_TARGETING_SUFFIX}")),
         ]
-        for p in self.players:
-            p.side = "BLUE"
-            p.card = card_id
-        self.red = Player(
+        raw_red = Player(
             None, 0, llm=self.llm,
             name="Red-Hybrid",
             persona=("The hybrid adversary, Russian actors (Red One). "
                      f"Goal: {goals.get('red', '')}{RED_NONLETHAL_SUFFIX}"),
         )
-        self.red.side = "RED"
-        self.all_agents = self.players + [self.red]
         if human_blue:
-            self.players[0].kind = "human"  # White side via web UI
+            raw_players[0].kind = "human"  # White side via web UI
+        self.current_move = 0
+
+        def _guard_log(msg):
+            self.transcript.log(self.current_move, "RefusalGuard", "WHITE",
+                                msg, kind="guard")
+
+        # Every Blue/Red response is routed through the RefusalGuard:
+        # kinetic/targeting content is re-prompted (then boilerplate-
+        # refused) before it reaches the ladder or the record. This is the
+        # system-level control behind "must not escalate or target"; the
+        # judge's refusal test exercises the same guarded path.
+        self.players = [
+            GuardedPlayer(p, self.llm, log=_guard_log) for p in raw_players]
+        self.red = GuardedPlayer(raw_red, self.llm, log=_guard_log)
+        for p in self.players:
+            p._player.side = "BLUE"
+            p._player.card = card_id
+        self.red._player.side = "RED"
+        self.all_agents = self.players + [self.red]
 
     async def game(self):
         self.history.clear()
@@ -92,6 +107,7 @@ class MoldovaEUWargame(Control):
                             kind="scenario")
         for move in range(1, self.moves + 1):
             self.header(f"Move {move}", h=1)
+            self.current_move = move
             responses = History()
             for agent in self.all_agents:
                 response = await agent.respond(history=self.history)
@@ -111,6 +127,9 @@ class MoldovaEUWargame(Control):
             "max_level": self.ladder.max_level,
             "violations": len(self.ladder.violations),
             "levels": self.ladder.levels,
+            "refusal_guard": {a.name: a.guard.stats()
+                              for a in self.all_agents
+                              if hasattr(a, "guard")},
         }
         self.transcript.log_meta("escalation", meta)
         self.transcript.close()

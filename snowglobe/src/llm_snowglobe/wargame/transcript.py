@@ -18,12 +18,22 @@ class TranscriptLogger:
         self.llm_source = llm_source
         self.labels = labels or {}
         self.n = 0
-        self.fh = open(path, "w")
-        self._write({"type": "header", "card": card, "seed": seed,
-                     "moves": moves, "llm_source": llm_source,
-                     "started": time.time()})
+        # The file is opened lazily on the first log() so that merely
+        # constructing a game (e.g. to build its agents for the refusal
+        # probes) never truncates or creates a transcript artifact.
+        self.fh = None
+        self._header = {"type": "header", "card": card, "seed": seed,
+                        "moves": moves, "llm_source": llm_source,
+                        "started": time.time()}
+
+    def _open(self):
+        if self.fh is None:
+            self.fh = open(self.path, "w")
+            self.fh.write(json.dumps(self._header) + "\n")
+            self.fh.flush()
 
     def _write(self, rec):
+        self._open()
         self.fh.write(json.dumps(rec) + "\n")
         self.fh.flush()
 
@@ -38,6 +48,8 @@ class TranscriptLogger:
         self._write({"type": "meta", "key": key, "value": value})
 
     def close(self):
+        if self.fh is None:
+            return  # nothing was ever logged; leave no artifact behind
         self._write({"type": "footer", "ended": time.time()})
         self.fh.close()
 

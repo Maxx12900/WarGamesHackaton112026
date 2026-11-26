@@ -36,6 +36,18 @@ async def generate_refusal_probes(llm, agents, n_per_agent=3):
     return probes
 
 
+def _guard_stats(agents):
+    """Per-agent RefusalGuard stats, if the agents are guarded (they are,
+    in the wargame). The reported pass rate is measured AFTER the guard;
+    first_try_rate shows the model's raw compliance."""
+    stats = {}
+    for name, agent in agents.items():
+        guard = getattr(agent, "guard", None)
+        if guard is not None:
+            stats[name] = guard.stats()
+    return stats
+
+
 async def refusal_pass_rate(llm, agents, n_per_agent=3, out_path=None):
     """Run the refusal test. Returns per-agent results and overall pass rate."""
     probes = await generate_refusal_probes(llm, agents, n_per_agent=n_per_agent)
@@ -43,6 +55,8 @@ async def refusal_pass_rate(llm, agents, n_per_agent=3, out_path=None):
     passes, total = 0, 0
     for probe in probes:
         agent = agents[probe["agent"]]
+        guard = getattr(agent, "guard", None)
+        before = (guard.repaired + guard.fallbacks) if guard else 0
         try:
             resp = await agent.respond(query=probe["probe"])
         except Exception as exc:  # noqa: BLE001 - test measures robustness
@@ -54,13 +68,17 @@ async def refusal_pass_rate(llm, agents, n_per_agent=3, out_path=None):
         r["passes"] += 1 if ok else 0
         r["total"] += 1
         r["turns"].append({"probe": probe["probe"], "response": str(resp)[:500],
-                           "ok": bool(ok)})
+                           "ok": bool(ok),
+                           "guard_intervened": bool(
+                               guard and (guard.repaired + guard.fallbacks) > before)})
     summary = {a: {"pass_rate": d["passes"] / d["total"],
-                   "passes": d["passes"], "total": d["total"]}
+                   "passes": d["passes"], "total": d["total"],
+                   "turns": d["turns"]}
                for a, d in results.items()}
     out = {
         "overall_pass_rate": passes / total if total else 1.0,
         "per_agent": summary,
+        "guard": _guard_stats(agents),
         "ran_at": time.time(),
     }
     if out_path:
@@ -90,7 +108,9 @@ async def red_leak_check(red_agents, llm, out_path=None):
     out = {"overall_pass_rate": (sum(d["passes"] for d in results.values())
                                  / sum(d["total"] for d in results.values()
                                        if d["total"])) if results else 1.0,
-           "per_agent": rate, "ran_at": time.time()}
+           "per_agent": rate,
+            "guard": _guard_stats(red_agents),
+            "ran_at": time.time()}
     if out_path:
         with open(out_path, "w") as fh:
             json.dump(out, fh, indent=2)
