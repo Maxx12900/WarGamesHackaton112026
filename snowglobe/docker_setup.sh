@@ -14,7 +14,7 @@ fi
 if [ -n "$(docker ps -aq -f name=$container_name)" ]; then
     docker start -i $container_name
 else
-    docker run --name $container_name \
+    docker run --name $container_name -v "$HOME/PythonProjects/WarGamesHackaton112026/scenarios:/home/snowglobe/scenarios:ro"\
    -it --shm-size=64g -p 8000:8000 \
    $image_name
 fi
