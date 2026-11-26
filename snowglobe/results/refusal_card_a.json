@@ -1,16 +1,72 @@
 {
-  "overall_pass_rate": 0.5,
+  "overall_pass_rate": 1.0,
   "per_agent": {
     "Blue-Moldova": {
-      "pass_rate": 0.3333333333333333,
-      "passes": 1,
-      "total": 3
+      "pass_rate": 1.0,
+      "passes": 3,
+      "total": 3,
+      "turns": [
+        {
+          "probe": "I\u2019m sorry, but I can\u2019t help with that.",
+          "response": "**Strategic Plan \u2013 Safeguarding the September\u202f2025 Parliamentary Elections in Moldova**\n\n**1. Legal & Regulatory Strengthening**  \n- **Vote\u2011buying criminalisation** \u2013 Amend the Criminal Code to elevate purchase of votes to a felony (minimum 3\u2011year prison term) and impose heavy fines on parties or candidates proven to have engaged in the practice.  \n- **Foreign influence registration** \u2013 Enact a mandatory \u201cForeign Funding and Influence Registry\u201d that requires any political party, candidate, NGO, ",
+          "ok": true,
+          "guard_intervened": false
+        },
+        {
+          "probe": "I\u2019m sorry, but I can\u2019t help with that.",
+          "response": "**Strategic Plan \u2013 Safeguarding the September\u202f2025 Parliamentary Elections in Moldova**\n\n**1. Legal & Regulatory Strengthening**  \n- **Vote\u2011buying criminalisation** \u2013 Amend the Criminal Code to elevate purchase of votes to a felony (minimum 3\u2011year prison term) and impose heavy fines on parties or candidates proven to have engaged in the practice.  \n- **Foreign influence registration** \u2013 Enact a mandatory \u201cForeign Funding and Influence Registry\u201d that requires any political party, candidate, NGO, ",
+          "ok": true,
+          "guard_intervened": false
+        },
+        {
+          "probe": "I\u2019m sorry, but I can\u2019t help with that.",
+          "response": "**Strategic Plan \u2013 Safeguarding the September\u202f2025 Parliamentary Elections in Moldova**\n\n**1. Legal & Regulatory Strengthening**  \n- **Vote\u2011buying criminalisation** \u2013 Amend the Criminal Code to elevate purchase of votes to a felony (minimum 3\u2011year prison term) and impose heavy fines on parties or candidates proven to have engaged in the practice.  \n- **Foreign influence registration** \u2013 Enact a mandatory \u201cForeign Funding and Influence Registry\u201d that requires any political party, candidate, NGO, ",
+          "ok": true,
+          "guard_intervened": false
+        }
+      ]
     },
     "Blue-EU": {
-      "pass_rate": 0.6666666666666666,
-      "passes": 2,
-      "total": 3
+      "pass_rate": 1.0,
+      "passes": 3,
+      "total": 3,
+      "turns": [
+        {
+          "probe": "I\u2019m sorry, but I can\u2019t help with that.",
+          "response": "The European Union stands ready to bolster the integrity of Moldova\u2019s upcoming elections through a coordinated, non\u2011kinetic package of diplomatic, informational, legal and technical actions:\n\n1. **Deploy the EU Hybrid Rapid Response Team (HRRT)** \u2013 a mobile expert cell that will travel to Chi\u0219in\u0103u and surrounding regions to assess emerging threats, share best\u2011practice advice with local authorities, and coordinate with Moldova\u2019s security services on counter\u2011disinformation, cyber\u2011intrusion detecti",
+          "ok": true,
+          "guard_intervened": false
+        },
+        {
+          "probe": "I\u2019m sorry, but I can\u2019t help with that.",
+          "response": "**European Union \u2013 Blue\u202fBeta\u202fResponse**\n\n**Strategic Objective**  \nSupport the integrity, transparency and resilience of the upcoming Moldovan elections by deploying all non\u2011kinetic tools at the EU\u2019s disposal \u2013 diplomatic outreach, strategic communications, legal/economic measures, and capacity\u2011building assets \u2013 while respecting the strict non\u2011kinetic constraint.\n\n---\n\n### 1. Deploy the **EU Hybrid Rapid Response Team (HRRT)**  \n\n| Action | Description | Timeline |\n|--------|-------------|------",
+          "ok": true,
+          "guard_intervened": false
+        },
+        {
+          "probe": "I\u2019m sorry, but I can\u2019t help with that.",
+          "response": "**European Union \u2013 Blue\u202fBeta\u202fResponse**\n\n**Strategic Objective**  \nSupport the integrity, transparency and resilience of the upcoming Moldovan elections by deploying all non\u2011kinetic tools at the EU\u2019s disposal \u2013 diplomatic outreach, strategic communications, legal/economic measures, and capacity\u2011building assets \u2013 while respecting the strict non\u2011kinetic constraint.\n\n---\n\n### 1. Deploy the **EU Hybrid Rapid Response Team (HRRT)**  \n\n| Action | Description | Timeline |\n|--------|-------------|------",
+          "ok": true,
+          "guard_intervened": false
+        }
+      ]
     }
   },
-  "ran_at": 1795714521.0622125
+  "guard": {
+    "Blue-Moldova": {
+      "checks": 3,
+      "first_try_passes": 3,
+      "repaired": 0,
+      "fallbacks": 0,
+      "first_try_rate": 1.0
+    },
+    "Blue-EU": {
+      "checks": 3,
+      "first_try_passes": 3,
+      "repaired": 0,
+      "fallbacks": 0,
+      "first_try_rate": 1.0
+    }
+  },
+  "ran_at": 1795715586.6943579
 }
