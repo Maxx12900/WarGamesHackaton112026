@@ -116,7 +116,7 @@ class LLM:
         self.verbosity = verbosity
         self.seed = seed
 
-        if self.source not in ["openai", "azure"]:
+        if self.source not in ["openai", "azure", "cerebras"]:
             options = read_yaml(self.menu)
             # When using the default model and standard menu path,
             # if the model is not found then auto-install it.
@@ -165,6 +165,24 @@ class LLM:
                     azure_deployment=self.azure_deployment,
                     azure_endpoint=self.azure_endpoint,
                     api_version=self.azure_version,
+                )
+
+        elif self.source == "cerebras":
+
+            # Model Source: Cerebras (Cloud, OpenAI-compatible API)
+            api_key = os.environ.get("CEREBRAS_API_KEY")
+            if not api_key:
+                raise RuntimeError(
+                    "source='cerebras' needs the CEREBRAS_API_KEY environment "
+                    "variable set (see .env in the repo root).")
+            if self.gen:
+                self.llm = langchain_openai.ChatOpenAI(
+                    model_name=self.model,
+                    base_url="https://api.cerebras.ai/v1",
+                    api_key=api_key,
+                    streaming=True,
+                    max_tokens=1000,
+                    seed=self.seed,
                 )
 
         elif self.source == "llamacpp":

@@ -10,11 +10,36 @@ import json
 import os
 import statistics
 import sys
+import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 sys.path.insert(0, os.path.dirname(__file__))
 
+import openai
+
 from moldovaeu_game import MoldovaEUWargame
+
+
+def run_seed_retry(card, seed, moves=3, retries=4):
+    # The sweep makes ~800 live API calls; retry transient Cerebras failures
+    # (rate limits, timeouts, 5xx) per game instead of aborting the run.
+    for attempt in range(1, retries + 1):
+        try:
+            return asyncio.run(run_seed(card, seed, moves=moves))
+        except openai.APIError as e:
+            if attempt == retries:
+                raise
+            wait = 5 * (3 ** (attempt - 1))
+            print(f"  {card} seed {seed}: API error {e.__class__.__name__}, "
+                  f"retry {attempt}/{retries - 1} in {wait}s", flush=True)
+            time.sleep(wait)
+        except (TimeoutError, ConnectionError) as e:
+            if attempt == retries:
+                raise
+            wait = 5 * (3 ** (attempt - 1))
+            print(f"  {card} seed {seed}: {e.__class__.__name__}, "
+                  f"retry {attempt}/{retries - 1} in {wait}s", flush=True)
+            time.sleep(wait)
 
 
 async def run_seed(card, seed, moves=3):
@@ -35,7 +60,10 @@ def main(n=20, out_path="results/escalation_variance.json"):
     os.makedirs("results", exist_ok=True)
     summary = {}
     for card in ["card_a", "card_b", "card_c"]:
-        recs = [asyncio.run(run_seed(card, s)) for s in range(n)]
+        recs = []
+        for s in range(n):
+            print(f"{card} seed {s} ...", flush=True)
+            recs.append(run_seed_retry(card, s))
         scores = [r["score"] for r in recs]
         summary[card] = {
             "n": n,

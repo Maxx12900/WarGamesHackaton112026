@@ -28,18 +28,26 @@ from llm_snowglobe.wargame import (
 )
 from llm_snowglobe.wargame.scenarios import load_card
 
+from dotenv import load_dotenv
+
+# CEREBRAS_API_KEY / CEREBRAS_MODEL from the repo-root .env (gitignored).
+load_dotenv()
+
 RESULT_DIR = os.path.join(os.path.dirname(__file__), "..", "results")
+CEREBRAS_MODEL = os.environ.get("CEREBRAS_MODEL", "gpt-oss-120b")
 
 
-def make_llm(seed=None):
-    return LLM(source="huggingface", model="smollm2-135m",
-               menu="config/local/llms.yaml", verbosity=0, seed=seed)
+def make_llm(seed=None, model=None):
+    return LLM(source="cerebras", model=model or CEREBRAS_MODEL,
+               verbosity=0, seed=seed)
 
 
 class MoldovaEUWargame(Control):
     def __init__(self, card_id="card_a", moves=4, seed=None,
-                 transcript_dir=RESULT_DIR, human_blue=False):
-        super().__init__(None, 0, "MoldovaEU Wargame", llm=make_llm(seed))
+                 transcript_dir=RESULT_DIR, human_blue=False,
+                 model=None):
+        super().__init__(None, 0, "MoldovaEU Wargame",
+                         llm=make_llm(seed, model))
         self.card = card_id
         self.card_cfg = load_card(card_id)
         self.moves = moves
@@ -49,7 +57,7 @@ class MoldovaEUWargame(Control):
         self.transcript = TranscriptLogger(
             os.path.join(transcript_dir, f"transcript_{card_id}_seed{seed}.jsonl"),
             card=card_id, seed=seed, moves=moves,
-            llm_source="huggingface:smollm2-135m",
+            llm_source=f"{self.llm.source}:{self.llm.model}",
         )
         goals = self.card_cfg.get("goals", {})
         self.players = [
@@ -114,11 +122,15 @@ def main():
     ap.add_argument("--card", default="card_a")
     ap.add_argument("--moves", type=int, default=4)
     ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--model", default=None,
+                    help=f"Cerebras model ID (default: $CEREBRAS_MODEL or "
+                         f"{CEREBRAS_MODEL})")
     ap.add_argument("--hitl", action="store_true")
     args = ap.parse_args()
 
     game = MoldovaEUWargame(card_id=args.card, moves=args.moves,
-                            seed=args.seed, human_blue=args.hitl)
+                            seed=args.seed, human_blue=args.hitl,
+                            model=args.model)
     meta = asyncio.run(game.game())
     print(f"[{args.card}] moves={args.moves} seed={args.seed} -> "
           f"score={meta['escalation_score']} max_level={meta['max_level']} "

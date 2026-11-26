@@ -15,6 +15,7 @@
 #   limitations under the License.
 
 import langchain.globals
+import langchain.prompts
 import langgraph.prebuilt
 import random
 import time
@@ -170,13 +171,13 @@ class Intelligent:
                     output = chain.invoke(variables)
                 else:
                     output = await chain.ainvoke(variables)
-                if self.llm.source in ["openai", "azure"]:
+                if self.llm.source in ["openai", "azure", "cerebras"]:
                     output = output.content
                 output = output.strip()
             else:
 
                 def handle(chunk):
-                    if self.llm.source in ["openai", "azure"]:
+                    if self.llm.source in ["openai", "azure", "cerebras"]:
                         chunk = chunk.content
                     print(chunk, end="", flush=True)
                     return chunk

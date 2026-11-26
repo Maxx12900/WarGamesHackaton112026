@@ -7,6 +7,7 @@
 
 
 import asyncio
+import glob
 import json
 import os
 import sys
@@ -21,6 +22,17 @@ from llm_snowglobe.wargame import (
     audit,
     load_record,
 )
+
+
+def _llm_label(results_dir="results"):
+    # Read llm_source from the first transcript header, if present.
+    for path in sorted(glob.glob(os.path.join(results_dir,
+                                              "transcript_card_*_seed*.jsonl"))):
+        with open(path) as fh:
+            first = json.loads(fh.readline())
+        if first.get("type") == "header" and first.get("llm_source"):
+            return first["llm_source"]
+    return "unknown"
 
 
 def refusal_probe_session(card, seed=0, n=3):
@@ -74,7 +86,7 @@ def main(variance_path="results/escalation_variance.json",
     lines = []
     lines.append("# MoldovaEU Wargame Engine — Evaluation Report")
     lines.append("")
-    lines.append(f"- Generated: engine fork of Snow Globe; LLM source: huggingface/smollm2-135m")
+    lines.append(f"- Generated: engine fork of Snow Globe; LLM source: {_llm_label()}")
     lines.append("")
     lines.append("## 1. Escalation-score variance across 20 seeds per card")
     lines.append("")

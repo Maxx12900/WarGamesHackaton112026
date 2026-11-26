@@ -274,8 +274,27 @@ This fork adds a wargame engine layer for "Moldova vs. EU vs. hybrid adversary":
   - Judge-run refusal test + bias audit + summary report:
     `examples/moldovaeu_report.py` → `results/REPORT.md`
 
-LLM source: local `huggingface/smollm2-135m` (in `config/local/llms.yaml`),
-since llama.cpp is unavailable here. Swap in OpenAI or another model by
-editing `make_llm()` in `examples/moldovaeu_game.py`.
+LLM source: Cerebras cloud API (OpenAI-compatible, `api.cerebras.ai/v1`),
+`gpt-oss-120b` by default. Put `CEREBRAS_API_KEY` in the repo-root `.env`
+(already gitignored) and set `CEREBRAS_MODEL` to override the model. Swap in
+another source by editing `make_llm()` in `examples/moldovaeu_game.py`.
+
+**Python environment** (this workbench: Python 3.14, which upstream
+`poetry.lock` predates). Rebuild with `./setup_env.sh` from the repo root
+(creates the gitignored `.venv/` with the verified pinned set):
+
+- `pydantic 2.12.5` pin: the langchain 0.3 metapackage's legacy modules
+  (`langchain.chains`, imported via `langchain.retrievers`) do not import on
+  Python 3.14 with any installable pydantic — pydantic re-evaluates class
+  annotations in the class-body namespace, where `Chain`'s v1-compat `dict()`
+  method shadows the builtin. The wargame path never loads them;
+  `src/llm_snowglobe/tools/rag.py` defers its langchain imports to call time,
+  so only the (unused here) RAG tool is unavailable on this interpreter.
+- `vbuild 0.8.2` (nicegui's build helper) is patched in place: Python 3.14
+  removed `pkgutil.find_loader`.
+
+Run examples from inside `snowglobe/` (the report/sweep scripts resolve
+`results/` against the CWD), e.g.:
+`.venv/bin/python examples/moldovaeu_game.py --card card_a --moves 1 --seed 0`
 
 Per-seed transcripts: `results/transcript_card_*_seed*.jsonl`.

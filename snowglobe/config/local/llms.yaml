@@ -1,4 +1,8 @@
+# LLM menu for this repo.
+#
+# The MoldovaEU wargame examples use source "cerebras" (no menu entry needed):
+# the model ID comes from the CEREBRAS_MODEL env var (default "gpt-oss-120b")
+# and the API key from CEREBRAS_API_KEY (.env in the repo root).
+# The entry below is an upstream example for a local model source.
 llamacpp:
   mistral-7b-openorca: /home/snowglobe/.cache/snowglobe/mistral-7b-openorca.Q5_K_M.gguf
-huggingface:
-  smollm2-135m: /Users/Programming/Desktop/study/semester 3/ascs/WarGamesHackaton112026/snowglobe-fork/models/smollm2-135m
