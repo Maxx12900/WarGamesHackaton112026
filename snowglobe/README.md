@@ -248,8 +248,19 @@ This repo is released under the [Apache License Version 2.0](LICENSE), except fo
 This fork adds a wargame engine layer for "Moldova vs. EU vs. hybrid adversary":
 
 - **Three sides**: Blue-Moldova (Blue Alpha), Blue-EU (Blue Beta), Red-Hybrid
-  (Russian actors, Red One). White is the human operator (optional HITL, via
-  the Snow Globe web UI — `snowglobe_server` + `examples/moldovaeu_game.py --hitl`).
+  (Russian actors, Red One). White is the human operator (see HITL below).
+- **Human-in-the-loop Blue** (`--hitl`): the White side plays Blue-Moldova
+  through Snow Globe's chatroom protocol —
+  `src/llm_snowglobe/wargame/hitl.py` (`TerminalHumanDB`) implements the
+  player-database interface the game already uses, so the human sees exactly
+  the prompt the AI sides see (persona + history + constraints) and types the
+  move into the terminal. Prompt and answer are persisted in the transcript
+  and in the sqlite chatroom (`results/snowglobe_hitl_*.db`). The upstream
+  web UI (browser) works as the product-level front end on the same protocol;
+  the terminal bridge is what the 48-hour demo needs. A human move is checked
+  by the same refusal guard as every AI move, so the "must not escalate or
+  target" envelope holds on the human side too.
+  Run: `.venv/bin/python examples/moldovaeu_game.py --card card_a --moves 2 --hitl`
 - **Scenario cards** from the 2025–2026 record: `config/scenarios/card_a.yaml`
   (EU digital hybrid threats vs. Moldova elections), `card_b.yaml`
   (Russia's hybrid offensive vs. Moldova's westward turn, incl. the

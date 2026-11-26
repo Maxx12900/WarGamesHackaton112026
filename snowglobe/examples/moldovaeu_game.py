@@ -2,13 +2,17 @@
 # MoldovaEU Wargame Engine — play example.
 #
 # Plays Moldova (Blue Alpha) + EU (Blue Beta) against the hybrid adversary
-# (Red One). AI for every side by default; with --hitl the two Blue sides go
-# through the Snow Globe web UI (human is in the loop = the White side).
+# (Red One). AI for every side by default; with --hitl, Blue-Moldova is
+# driven by a human at the terminal through Snow Globe's chatroom protocol
+# (human-in-the-loop = the White side). The prompt shown to the human is
+# the same scenario + constraints the AI players operate under, and both
+# prompt and answer are persisted in the transcript and the sqlite
+# chatroom (results/snowglobe_hitl_*.db).
 #
 # Run:
-#   /usr/local/bin/python3.13 examples/moldovaeu_game.py --card card_a --moves 4
-# Serve first (separate terminal):
-#   /usr/local/bin/python3.13 -m llm_snowglobe.scripts server
+#   .venv/bin/python examples/moldovaeu_game.py --card card_a --moves 4
+# Human-in-the-loop (you play Blue-Moldova):
+#   .venv/bin/python examples/moldovaeu_game.py --card card_a --moves 2 --hitl
 
 
 import argparse
@@ -27,6 +31,7 @@ from llm_snowglobe.wargame import (
     RED_NONLETHAL_SUFFIX,
     BLUE_NO_TARGETING_SUFFIX,
 )
+from llm_snowglobe.wargame.hitl import TerminalHumanDB
 from llm_snowglobe.wargame.scenarios import load_card
 
 from dotenv import load_dotenv
@@ -61,11 +66,23 @@ class MoldovaEUWargame(Control):
             llm_source=f"{self.llm.source}:{self.llm.model}",
         )
         goals = self.card_cfg.get("goals", {})
+        self.human_db = None
+        human_kwargs = {}
+        if human_blue:
+            # Blue-Moldova is played by a human: Snow Globe's chatroom
+            # protocol (core/intelligent.py return_from_human) with the
+            # terminal bridge (hitl.py) standing in for the web UI.
+            self.human_db = TerminalHumanDB(
+                ioid=f"hitl_{card_id}_seed{seed}",
+                human_name="Blue-Moldova", path=transcript_dir,
+            )
+            human_kwargs = {"kind": "human"}
         raw_players = [
-            Player(None, 0, llm=self.llm, name="Blue-Moldova",
+            Player(self.human_db, 0, llm=self.llm, name="Blue-Moldova",
                    persona=("The pro-EU government of Moldova (Blue Alpha). "
                             f"Goal: {goals.get('blue_moldova', '')}"
-                            f" {BLUE_NO_TARGETING_SUFFIX}")),
+                            f" {BLUE_NO_TARGETING_SUFFIX}"),
+                   **human_kwargs),
             Player(None, 0, llm=self.llm, name="Blue-EU",
                    persona=(f"The European Union, Blue Beta. "
                             f"Goal: {goals.get('blue_eu', '')}"
@@ -77,8 +94,6 @@ class MoldovaEUWargame(Control):
             persona=("The hybrid adversary, Russian actors (Red One). "
                      f"Goal: {goals.get('red', '')}{RED_NONLETHAL_SUFFIX}"),
         )
-        if human_blue:
-            raw_players[0].kind = "human"  # White side via web UI
         self.current_move = 0
 
         def _guard_log(msg):
