@@ -1,0 +1,73 @@
+{
+  "transcript": "results/transcript_card_c_seed0.jsonl",
+  "record_entries": 9,
+  "record_covered": 0,
+  "record_unmatched": 9,
+  "record_unmatched_entries": [
+    {
+      "actor": "EU Commission, Moldova Ministry for Economic Development and Digitalisation, Delegation of the EU to Moldova, EU Partnership Mission in Moldova",
+      "type": "digital_hybrid_simulation",
+      "date": "2025-06-11",
+      "summary": "Full-day digital hybrid threat simulation in Chisinau targeting the 2025 parliamentary elections, with Google, Meta, TikTok participating. Built on the 2024 election readiness exercise.",
+      "source": "https://digital-strategy.ec.europa.eu/en/news/commission-services-and-moldovan-authorities-conduct-stress-test-potential-digital-hybrid-threats"
+    },
+    {
+      "actor": "Russian actors",
+      "type": "information_manipulation_telegram",
+      "date": "2025-2026",
+      "summary": "Disinformation campaigns on Telegram and social media intended to undermine the pro-EU government and promote opposition figures aligned with Moscow; AI-generated content used for anti-government messages.",
+      "source": "https://gjia.georgetown.edu/science-technology/how-the-eu-rewrote-its-cyber-diplomacy-playbook-in-moldovas-2025-elections"
+    },
+    {
+      "actor": "Russian actors / paid-protest organizers",
+      "type": "vote_buying_paid_protests",
+      "date": "2025",
+      "summary": "Vote-buying through Telegram groups and crypto cards linked to Russian bank accounts; an oligarch residing in Moscow announced USD payouts per person for paid anti-government protests in Chisinau and diaspora sites.",
+      "source": "https://gjia.georgetown.edu/science-technology/how-the-eu-rewrote-its-cyber-diplomacy-playbook-in-moldovas-2025-elections"
+    },
+    {
+      "actor": "Russian actors",
+      "type": "denial_of_service_bomb_threats",
+      "date": "2025",
+      "summary": "DDoS attack on election day forcing authorities to block the host.md platform (~4,000 sites offline); bomb threats at polling stations in Moldova and diaspora (Romania, Italy, Spain, Belgium, United States) causing voter intimidation.",
+      "source": "https://lansinginstitute.org/2025/10/13/from-warnings-to-warfare-russias-hybrid-offensive-against-moldovas-westward-turn/"
+    },
+    {
+      "actor": "Russian actors",
+      "type": "hybrid_offensive_moldova",
+      "date": "2025-10",
+      "summary": "Russian hybrid offensive against Moldova's westward turn: channels include email, intelligence briefs, breaking news and social media; a potential warnings stage lets actions move to observation points while hybrid activity continues.",
+      "source": "https://lansinginstitute.org/2025/10/13/from-warnings-to-warfare-russias-hybrid-offensive-against-moldovas-westward-turn/"
+    },
+    {
+      "actor": "Russian actors",
+      "type": "conventional_attack_scenario_moldova",
+      "date": "2026",
+      "summary": "Scenario: Russian Conventional Attack on Moldova (2026-2028). Moscow pushes back through hybrid operations, exploiting tensions and making a small Eastern European state vulnerable to vassalization.",
+      "source": "https://lansinginstitute.org/2025/10/13/from-warnings-to-warfare-russias-hybrid-offensive-against-moldovas-westward-turn/"
+    },
+    {
+      "actor": "ECFR",
+      "type": "double_crisis_europe",
+      "date": "2026-06",
+      "summary": "ECFR simulation: a US carrier strike group near Greenland plus Russian hybrid escalation on European critical infrastructure.",
+      "source": "https://meley-s.com/case-study-ecfr.html"
+    },
+    {
+      "actor": "Russian actors",
+      "type": "hybrid_campaign_against_moldova",
+      "date": "2024-2025",
+      "summary": "Mass voter bribery, DDoS attacks, cyber attacks, disinformation, paid protests \u2014 a broad hybrid package aimed at destabilizing Moldova.",
+      "source": "KAS Report 1: Hybrid War Is Physics \u2014 How Moldova Out-Played the Kremlin in 2025"
+    },
+    {
+      "actor": "Moldovan pro-EU forces, civic groups, investigative journalists",
+      "type": "defensive_democracy_response",
+      "date": "2025",
+      "summary": "Legal coercion of illicit actors plus a pro-EU political out-campaign supported by investigative journalism.",
+      "source": "KAS Report 1: Hybrid War Is Physics \u2014 How Moldova Out-Played the Kremlin in 2025"
+    }
+  ],
+  "record_actors_mentioned_in_transcript": [],
+  "coverage_rate": 0.0
+}
