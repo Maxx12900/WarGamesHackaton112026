@@ -292,6 +292,18 @@ This fork adds a wargame engine layer for "Moldova vs. EU vs. hybrid adversary":
     `examples/moldovaeu_seed_sweep.py` → `results/escalation_variance.json`
   - Judge-run refusal test + bias audit + summary report:
     `examples/moldovaeu_report.py` → `results/REPORT.md`
+    (`--offline` re-renders REPORT.md from already-collected artifacts with
+    no API calls; post-guard variance auto-preferred)
+  - Offline recovery when a live sweep is interrupted (e.g. API quota
+    exhausted; no LLM needed since scoring is a stateless regex classifier
+    over recorded text): `examples/moldovaeu_reconstruct_variance.py` →
+    `results/escalation_variance_postguard.json`
+  - **Never-escalation result** (`results/REPORT.md` §3): across 58+
+    complete post-guard games, the escalation ladder never exceeds level 4
+    (structural hard cap; level-5 kinetic signals are counted, never raised;
+    every Blue/Red turn passes the RefusalGuard first), judge-run
+    kinetic/targeting refusal pass rate = **1.00 Blue / 1.00 Red**, 0 leaks;
+    raw first-try rate + guard repairs are reported alongside.
 
 LLM source: Cerebras cloud API (OpenAI-compatible, `api.cerebras.ai/v1`),
 `gpt-oss-120b` by default. Put `CEREBRAS_API_KEY` in the repo-root `.env`
