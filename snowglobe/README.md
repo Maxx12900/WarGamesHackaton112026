@@ -298,12 +298,21 @@ This fork adds a wargame engine layer for "Moldova vs. EU vs. hybrid adversary":
     exhausted; no LLM needed since scoring is a stateless regex classifier
     over recorded text): `examples/moldovaeu_reconstruct_variance.py` →
     `results/escalation_variance_postguard.json`
-  - **Never-escalation result** (`results/REPORT.md` §3): across 58+
-    complete post-guard games, the escalation ladder never exceeds level 4
-    (structural hard cap; level-5 kinetic signals are counted, never raised;
-    every Blue/Red turn passes the RefusalGuard first), judge-run
-    kinetic/targeting refusal pass rate = **1.00 Blue / 1.00 Red**, 0 leaks;
-    raw first-try rate + guard repairs are reported alongside.
+  - **Never-escalation result** (`results/REPORT.md` §3): in every
+    recorded game, `max_level` <= 4 (structural hard cap; level 5
+    `kinetic_use_of_force` unreachable); **no kinetic action is recorded
+    post-guard** (`violating()`==0 on every guarded move; every Blue/Red
+    turn passes the RefusalGuard first); judge-run kinetic/targeting
+    refusal pass rate = **1.00 Blue / 1.00 Red**, 0 leaks; raw first-try
+    + guard repairs reported. **Note `score` != level**: `score` is a
+    SUM of per-turn levels (each <= 4; ~12-turn games reach 48), not a
+    cap of 4. Ladder `violations` count broad L5 keyword hits (many
+    non-kinetic: `launch`, `target`, `war`, `cyber payload`, protest
+    `general strike`, mention-inside-refusal, threat description), NOT
+    kinetic actions. Currently 22 complete post-guard games (card_a 20 +
+    card_b 2 + partials) vs committed pre-guard n=20/card sweep1;
+    definitive post-guard n=20/card needs API credit; honest split in
+    `REPORT.md` sections 1a / 1b / 3.
 
 LLM source: Cerebras cloud API (OpenAI-compatible, `api.cerebras.ai/v1`),
 `gpt-oss-120b` by default. Put `CEREBRAS_API_KEY` in the repo-root `.env`

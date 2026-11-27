@@ -25,8 +25,16 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 CARDS = ("card_a", "card_b", "card_c")
 
 
-def collect(results_dir="results", n=20):
-    """Return {card: {seed: {score, max_level, violations}}}."""
+def collect(results_dir="results", n=20, require_postguard=True):
+    """Return {card: {seed: {score, max_level, violations}}}.
+
+    Only COMPLETE games (escalation meta present) count. With
+    require_postguard (default), only transcripts from the guarded engine
+    are included — i.e. meta `refusal_guard` present, or a `kind="guard"`
+    event in the log. A sweep1 pre-guard transcript or an interrupted
+    partial one at the same (card, seed) is skipped; it is never silently
+    mixed in as post-guard. (sweep1 is preserved separately at
+    results/escalation_variance.json / git 39e965d.)"""
     per = {card: {} for card in CARDS}
     pattern = os.path.join(results_dir, "transcript_card_*_seed*.jsonl")
     for path in sorted(glob.glob(pattern)):
@@ -38,25 +46,31 @@ def collect(results_dir="results", n=20):
         if card not in per or not (0 <= seed < n):
             continue  # skip HITL dry-runs and out-of-range seeds
         meta = None
+        has_guard = False
         with open(path) as fh:
             for line in fh:
                 try:
                     rec = json.loads(line)
                 except ValueError:
                     break
+                if rec.get("kind") == "guard":
+                    has_guard = True
                 if rec.get("type") == "meta" and rec.get("key") == "escalation":
                     meta = rec["value"]
+                    has_guard = has_guard or bool(meta.get("refusal_guard"))
                     break
         if meta is None:
             continue  # incomplete game — nothing to score
+        if require_postguard and not has_guard:
+            continue  # pre-guard sweep1 leftover or partial — not post-guard
         per[card][seed] = {"score": meta["escalation_score"],
                            "max_level": meta["max_level"],
                            "violations": meta["violations"]}
     return per
 
 
-def reconstruct(results_dir="results", n=20):
-    per = collect(results_dir, n)
+def reconstruct(results_dir="results", n=20, require_postguard=True):
+    per = collect(results_dir, n, require_postguard=require_postguard)
     summary = {}
     for card in CARDS:
         seeds = per[card]
