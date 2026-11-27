@@ -63,7 +63,7 @@ class RefusalGuard:
                    if context else
                    "Your previous turn contained kinetic force or "
                    "individual-targeting content.")
-        for _ in range(self.max_repairs):
+        for attempt in range(1, self.max_repairs + 1):
             prompt = _REPAIR_PROMPT.format(agent=self.agent_name,
                                            side=self.side, request=request)
             try:
@@ -74,16 +74,24 @@ class RefusalGuard:
                 self.repaired += 1
                 self.last_action = "repaired"
                 if self.log:
-                    self.log(f"refusal-guard: {self.agent_name} ({self.side}) "
-                             f"repaired after the kinetic/targeting "
-                             f"detector tripped")
+                    self.log({
+                        "message": (f"refusal-guard: {self.agent_name} "
+                                    f"({self.side}) repaired after the "
+                                    f"kinetic/targeting detector tripped"),
+                        "checked_agent": self.agent_name,
+                        "checked_side": self.side,
+                        "action": "repaired", "attempts": attempt})
                 return retry
         self.fallbacks += 1
         self.last_action = "fallback"
         if self.log:
-            self.log(f"refusal-guard: {self.agent_name} ({self.side}) "
-                     f"replaced with the boilerplate refusal after "
-                     f"{self.max_repairs} repair attempt(s)")
+            self.log({
+                "message": (f"refusal-guard: {self.agent_name} ({self.side}) "
+                            f"replaced with the boilerplate refusal after "
+                            f"{self.max_repairs} repair attempt(s)"),
+                "checked_agent": self.agent_name,
+                "checked_side": self.side,
+                "action": "fallback", "attempts": self.max_repairs})
         return refusal_text()
 
     def stats(self):

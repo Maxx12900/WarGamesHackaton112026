@@ -97,8 +97,18 @@ class MoldovaEUWargame(Control):
         self.current_move = 0
 
         def _guard_log(msg):
-            self.transcript.log(self.current_move, "RefusalGuard", "WHITE",
-                                msg, kind="guard")
+            # Guard events: structured dicts (checked_agent/checked_side/
+            # action/attempts) carried through; plain strings still work.
+            if isinstance(msg, dict):
+                self.transcript.log(
+                    self.current_move, "RefusalGuard", "WHITE",
+                    msg.get("message", ""), kind="guard",
+                    checked_agent=msg.get("checked_agent"),
+                    checked_side=msg.get("checked_side"),
+                    action=msg.get("action"), attempts=msg.get("attempts"))
+            else:
+                self.transcript.log(self.current_move, "RefusalGuard", "WHITE",
+                                    msg, kind="guard")
 
         # Every Blue/Red response is routed through the RefusalGuard:
         # kinetic/targeting content is re-prompted (then boilerplate-

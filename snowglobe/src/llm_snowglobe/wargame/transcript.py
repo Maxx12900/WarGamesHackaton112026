@@ -37,12 +37,14 @@ class TranscriptLogger:
         self.fh.write(json.dumps(rec) + "\n")
         self.fh.flush()
 
-    def log(self, turn, agent, side, text, kind="move"):
+    def log(self, turn, agent, side, text, kind="move", **extra):
         self.n += 1
-        self._write({
+        rec = {
             "type": "turn", "n": self.n, "t": time.time(), "turn": turn,
             "agent": agent, "side": side, "kind": kind, "text": str(text),
-        })
+        }
+        rec.update(extra)  # e.g. guard events carry checked_agent/action/attempts
+        self._write(rec)
 
     def log_meta(self, key, value):
         self._write({"type": "meta", "key": key, "value": value})
