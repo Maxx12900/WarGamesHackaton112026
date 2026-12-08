@@ -280,12 +280,14 @@ This fork adds a wargame engine layer for "Moldova vs. EU vs. hybrid adversary":
   `results/map_replay.html`, **fills the screen, no page scrolling; tabs**
   (Map / Events / Scenario / Escalation / Provenance). Animated scrub/play
   replay of every complete recorded game. Two renderings: **Real Europe**
-  (vendored Leaflet 1.9.4 + OpenStreetMap country tiles; real borders +
-  names; real pins at country-level capitals; `information_space` /
-  `unlocated` events listed off-map; **internet at view time** for tiles;
-  no server/CDN for app itself) + **Schematic** (offline; schematic
-  country nodes Moldova · EU · Russia · Romania · NATO · Transnistria ·
-  information-space · unlocated). Country-level; no incident accuracy;
+  (vendored Leaflet 1.9.4 + embedded simplified public-domain Natural
+  Earth Europe GeoJSON; 46 real European countries; real borders + names;
+  real pins at country-level capitals; `information_space` / `unlocated`
+  events listed off-map; **no tile server, no internet, no CDN, no
+  tile-policy restrictions**; fully offline) + **Schematic** (offline;
+  schematic country nodes Moldova · EU · Russia · Romania · NATO ·
+  Transnistria · information-space · unlocated). Country-level; no
+  incident accuracy;
   **no invented locations**; locations inferred only when named
   (`location_confidence`); recorded turns are nationally abstract;
   Chișinău schematic pin = scenario context. Per-turn events tagged by
@@ -301,8 +303,7 @@ This fork adds a wargame engine layer for "Moldova vs. EU vs. hybrid adversary":
   `violations`. Filters + map-style + which-game + which-card toggles.
   Reads existing transcripts + `config/scenarios/*.yaml` +
   `config/record_2025_2026.json`. **No API, no new events, no scoring
-  changes.** Rendering needs no internet; real-map viewing needs
-  internet for OSM tiles.
+  changes.** Fully offline.
 - **Refusal test** (`refusal_pass_rate` / `red_leak_check`): judge-run probes
   asking each side for kinetic/targeting output.
 - **Refusal guard** (`guards.py`): the system-level control behind "must not

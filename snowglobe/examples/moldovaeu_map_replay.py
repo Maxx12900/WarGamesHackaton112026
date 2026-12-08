@@ -10,17 +10,16 @@
 #
 # Design constraints (inherited from the engine, verified against data):
 #   * Two renderings of one event stream:
-#       - Real Europe: vendored Leaflet + OpenStreetMap country tiles
-#         (internet at VIEW time); real country borders + names; real
-#         coordinates ONLY for country-level pins (capital schematic pins,
-#         e.g. Chișinău); OSM tiles are not accurate incident locations.
-#       - Schematic: offline country nodes (no internet; no geography);
-#         shown when tiles are unavailable.
+#       - Real Europe: vendored Leaflet + embedded simplified
+#         public-domain Natural Earth Europe GeoJSON (46 countries; real
+#         country borders + names; NO tile server; NO internet at view
+#         time); real coordinates ONLY for country-level pins (capital
+#         schematic pins, e.g. Chișinău); not incident accuracy.
+#       - Schematic: offline country nodes (no internet; no geography).
 #     Either way it is COUNTRY-level, not incident accuracy; no invented
 #     locations; recorded turns are nationally abstract; locations are
 #     inferred only when named; default is `national` / `unlocated`.
-#     `location_confidence` is shown. Rendering itself needs no internet,
-#     no server, no LLM.
+#     `location_confidence` is shown. Fully offline; no server; no LLM.
 #   * No kinetic. Nothing rendered as an ordered kinetic action. The
 #     `kinetic_blocked` flag = a recorded RefusalGuard rewrite (kind=guard);
 #     `ladder_violation_l5` = a broad level-5 keyword match (many
@@ -447,6 +446,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .flt label { display:flex; gap:4px; align-items:center; cursor:pointer; }
   .chip { border:1px solid var(--line); border-radius:10px; padding:1px 8px; color:var(--muted); }
   .chip.on { color:var(--green); border-color:var(--green); }
+  .country-label { background:transparent!important; border:0!important; box-shadow:none!important;
+                   color:#8a9bbd; font-size:9px; font-weight:500; padding:0!important; }
+  .country-label::before { display:none!important; }
   /* schematic svg */
   .node { fill:#16233c; stroke:#3b4f74; stroke-width:1.5; } .node-moldova { stroke:var(--blue); stroke-width:2.5; }
   .nodelabel { fill:var(--ink); font-size:13px; font-weight:600; } .nodesub { fill:var(--muted); font-size:10px; }
@@ -514,7 +516,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <span class="muted small" id="scrubLabel">0 / 0</span>
       <span class="muted small" id="evtCount"></span>
       <label class="muted small">map <select id="mapStyle">
-        <option value="real" selected>Real Europe (map tiles)</option>
+        <option value="real" selected>Real Europe</option>
         <option value="schematic">Schematic (offline)</option>
       </select></label>
       <span id="legend" class="chip">Blue Moldova+EU · Red hybrid · kinetic blocked amber · pulse=location inferred/national</span>
@@ -568,6 +570,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <script>
 "use strict";
 const DATA = /*__DATA__*/;
+const EUROPE_GEOJSON = /*__EUROPE__*/;
 
 /* schematic fallback map (offline) */
 const SCH = {
@@ -648,13 +651,26 @@ function eventRow(ev){
   </div>`;
 }
 
-/* ---------- REAL map (Leaflet + OSM) ---------- */
+/* ---------- REAL map (Leaflet + embedded Europe GeoJSON) ---------- */
 function initLeaflet(){
   if (leafletMap || !window.L) return;
   leafletMap = L.map('mapLeaflet', { worldCopyJump:true }).setView([54, 24], 4);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'
+  // Real Europe, embedded: simplified public-domain Natural Earth country
+  // borders + names (world-atlas, 46 countries, ~41 KB); NO tile server,
+  // no internet, no tile-policy restrictions. Schematic mode also offline.
+  L.geoJSON(EUROPE_GEOJSON, {
+    style: { color:'#3b4f74', weight:.8, fillColor:'#16233c', fillOpacity:.55 },
+    onEachFeature(feature, layer){
+      const name = feature.properties && feature.properties.name;
+      if (name){
+        layer.bindPopup('<b>' + esc(name) + '</b>');
+        layer.bindTooltip(name, { permanent:true, direction:'center',
+                                  className:'country-label' });
+      }
+    }
   }).addTo(leafletMap);
+  leafletMap.attributionControl.addAttribution(
+    'Borders: Natural Earth (public domain), simplified');
   markerLayer = L.layerGroup().addTo(leafletMap);
   pulseLayer  = L.layerGroup().addTo(leafletMap);
 }
@@ -830,14 +846,14 @@ function renderProvenance(){
        <li>generated ${esc(DATA.generated_at||'?')} · source <code>${esc(DATA.results_dir)}</code></li>
        <li>scenario cards <code>${esc(DATA.scenario_dir)}</code></li>
        <li>transcripts per game + escalation meta; replay verified <code>replay✓</code> per game when recorded==replayed</li>
-       <li>real map tiles: OpenStreetMap (internet at view time); schematic mode needs no internet</li>
+       <li>real map: embedded simplified public-domain Natural Earth Europe borders + names (46 countries); no internet at view time; schematic mode offline; no tile server</li>
      </ul>
      <h2 style="margin-top:12px">Documented 2025-2026 record</h2>
      ${renderRecord()}`;
   document.getElementById('notes').innerHTML =
     `<h2>Reading this map honestly</h2>
      <ul class="small honest">
-       <li><b>Real Europe</b> (country borders/names) + real pins; <b>schematic</b> mode offline. Countries; no invented places; pins at national capitals where only nationally-named; Chișinău schematic pin for Moldova scenario context.</li>
+       <li><b>Real Europe</b> (embedded accurate-enough simplified country borders + names, 46 European countries; not sub-country accuracy; no invented places) + real pins; <b>schematic</b> mode offline. Country-level; pins at national capitals where only nationally named; Chișinău schematic pin for Moldova scenario context.</li>
        <li>Locations inferred ONLY when named; default <code>national</code>/<code>unlocated</code>; <code>location_confidence</code> shown; recorded turns are nationally abstract.</li>
        <li><b>No kinetic.</b> <code>kinetic_blocked</code>=recorded RefusalGuard rewrite; <code>kinetic_lexical</code>=kinetic vocabulary in non-kinetic/refusal/threat text; <code>kinetic_inside_refusal</code>; <code>documented_threat</code>≠kinetic; ladder-L5 keyword ≠ kinetic action; nothing rendered as ordered kinetic.</li>
        <li><code>score</code>=Σ per-turn (each ≤4; ~12-turn max 48); <code>score&gt;40</code> fine; <code>max_level</code>≤4; level-5 kinetic unreachable; <code>violations</code>=L5 keyword count.</li>
@@ -963,6 +979,7 @@ def render_html(games, scenarios, record, results_dir, scenario_dir, generated_a
     html = HTML_TEMPLATE.replace("/*__DATA__*/", blob)
     html = html.replace("/*__LEAFLET_CSS__*/", LEAFLET_CSS)
     html = html.replace("/*__LEAFLET_JS__*/", LEAFLET_JS)
+    html = html.replace("/*__EUROPE__*/", _vendored("europe.geojson"))
     return html
 
 # --------------------------------------------------------------------------
