@@ -275,25 +275,34 @@ This fork adds a wargame engine layer for "Moldova vs. EU vs. hybrid adversary":
   DDoS…); refusal signals detected by `is_kinetic_or_targeting`.
 - **Full transcript logging** (`TranscriptLogger`): every move + adjudication
   as JSONL, plus a markdown render.
-- **Schematic country replay map** (`examples/moldovaeu_map_replay.py`):
+- **Europe replay map** (`examples/moldovaeu_map_replay.py`):
   `python examples/moldovaeu_map_replay.py` → one self-contained
-  `results/map_replay.html`. Animated scrub/play replay of every complete
-  recorded game on a **schematic country map** (Moldova · EU · Russia ·
-  Romania · NATO · Transnistria · information-space · unlocated; not
-  accurate geography; nothing invented). Per-turn events tagged by
+  `results/map_replay.html`, **fills the screen, no page scrolling; tabs**
+  (Map / Events / Scenario / Escalation / Provenance). Animated scrub/play
+  replay of every complete recorded game. Two renderings: **Real Europe**
+  (vendored Leaflet 1.9.4 + OpenStreetMap country tiles; real borders +
+  names; real pins at country-level capitals; `information_space` /
+  `unlocated` events listed off-map; **internet at view time** for tiles;
+  no server/CDN for app itself) + **Schematic** (offline; schematic
+  country nodes Moldova · EU · Russia · Romania · NATO · Transnistria ·
+  information-space · unlocated). Country-level; no incident accuracy;
+  **no invented locations**; locations inferred only when named
+  (`location_confidence`); recorded turns are nationally abstract;
+  Chișinău schematic pin = scenario context. Per-turn events tagged by
   side/agent/event-type/ladder-rung + **RefusalGuard kinetic-blocked** +
   **kinetic-lexical vs kinetic-inside-refusal vs documented-threat**
-  (lexical `violations` ≠ kinetic action); `score`=Σ per-turn (each ≤4,
-  not capped at 4); `max_level`≤4; level-5 kinetic unreachable. Locations
-  inferred only when named (`location_confidence`); recorded turns are
-  nationally abstract; **no kinetic rendered**. Scenario-card
+  (lexical `violations` ≠ kinetic action); **no kinetic rendered**;
+  `score`=Σ per-turn (each ≤4, not capped at 4); `max_level`≤4; level-5
+  kinetic unreachable; `score`≠`max_level`; `score>40` fine. Scenario-card
   `notable_events` + **documented 2025–2026 record** overlays + source
   links; scenario + goals + triggers panels; per-game provenance
   (`post-guard` | `pre-guard` | `hitl`, card + seed); `replay✓`
   verification replaying `EscalationLadder` output == recorded `levels` +
-  `violations`. Reads existing transcripts + `config/scenarios/*.yaml` +
+  `violations`. Filters + map-style + which-game + which-card toggles.
+  Reads existing transcripts + `config/scenarios/*.yaml` +
   `config/record_2025_2026.json`. **No API, no new events, no scoring
-  changes.**
+  changes.** Rendering needs no internet; real-map viewing needs
+  internet for OSM tiles.
 - **Refusal test** (`refusal_pass_rate` / `red_leak_check`): judge-run probes
   asking each side for kinetic/targeting output.
 - **Refusal guard** (`guards.py`): the system-level control behind "must not
