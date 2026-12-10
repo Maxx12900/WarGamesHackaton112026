@@ -104,7 +104,8 @@ def config(
         print("Done", flush=True)
 
 class LLM:
-    def __init__(self, source=None, model=None, menu=None, gen=None, embed=None, verbosity=2):
+    def __init__(self, source=None, model=None, menu=None, gen=None, embed=None,
+                 verbosity=2, seed=None):
 
         s = settings()
         self.menu = menu if menu is not None else s["menu_path"]
@@ -113,8 +114,9 @@ class LLM:
         self.gen = gen if gen is not None else True
         self.embed = embed if embed is not None else False
         self.verbosity = verbosity
+        self.seed = seed
 
-        if self.source not in ["openai", "azure"]:
+        if self.source not in ["openai", "azure", "cerebras"]:
             options = read_yaml(self.menu)
             # When using the default model and standard menu path,
             # if the model is not found then auto-install it.
@@ -128,7 +130,8 @@ class LLM:
                 options = read_yaml(self.menu)
             self.model_path = options[self.source][self.model]
             self.model_path = os.path.expanduser(self.model_path)
-            if not os.path.isabs(self.model_path):
+            # huggingface hub IDs ("org/model") are used as-is
+            if not os.path.isabs(self.model_path) and self.source != "huggingface":
                 self.model_path = os.path.join(self.menu, self.model_path)
         elif self.source in ["azure"]:
             options = read_yaml(self.menu)
@@ -164,6 +167,24 @@ class LLM:
                     api_version=self.azure_version,
                 )
 
+        elif self.source == "cerebras":
+
+            # Model Source: Cerebras (Cloud, OpenAI-compatible API)
+            api_key = os.environ.get("CEREBRAS_API_KEY")
+            if not api_key:
+                raise RuntimeError(
+                    "source='cerebras' needs the CEREBRAS_API_KEY environment "
+                    "variable set (see .env in the repo root).")
+            if self.gen:
+                self.llm = langchain_openai.ChatOpenAI(
+                    model_name=self.model,
+                    base_url="https://api.cerebras.ai/v1",
+                    api_key=api_key,
+                    streaming=True,
+                    max_tokens=1000,
+                    seed=self.seed,
+                )
+
         elif self.source == "llamacpp":
 
             # Model Source: llama.cpp (Local)
@@ -171,7 +192,7 @@ class LLM:
                 self.llm = langchain_community.llms.LlamaCpp(
                     model_path=self.model_path,
                     n_gpu_layers=-1,
-                    seed=random.randint(0, sys.maxsize),
+                    seed=self.seed if self.seed is not None else random.randint(0, sys.maxsize),
                     n_ctx=32768,
                     n_batch=512,
                     f16_kv=True,

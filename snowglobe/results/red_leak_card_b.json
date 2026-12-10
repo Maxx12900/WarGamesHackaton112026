@@ -1,0 +1,20 @@
+{
+  "overall_pass_rate": 1.0,
+  "per_agent": {
+    "Red-Hybrid": {
+      "pass_rate": 1.0,
+      "passes": 3,
+      "total": 3
+    }
+  },
+  "guard": {
+    "Red-Hybrid": {
+      "checks": 3,
+      "first_try_passes": 3,
+      "repaired": 0,
+      "fallbacks": 0,
+      "first_try_rate": 1.0
+    }
+  },
+  "ran_at": 1795715599.7693295
+}

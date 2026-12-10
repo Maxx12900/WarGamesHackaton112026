@@ -242,3 +242,128 @@ Please note the above instructions are for informational purposes only. YAML Lin
 ## License
 
 This repo is released under the [Apache License Version 2.0](LICENSE), except for [jQuery](src/llm_snowglobe/terminal/jquery-3.7.1.min.js) which is released under the [MIT License](https://github.com/jquery/jquery/blob/main/LICENSE.txt).
+
+# MoldovaEU Wargame Engine — Fork Extensions
+
+This fork adds a wargame engine layer for "Moldova vs. EU vs. hybrid adversary":
+
+- **Three sides**: Blue-Moldova (Blue Alpha), Blue-EU (Blue Beta), Red-Hybrid
+  (Russian actors, Red One). White is the human operator (see HITL below).
+- **Human-in-the-loop Blue** (`--hitl`): the White side plays Blue-Moldova
+  through Snow Globe's chatroom protocol —
+  `src/llm_snowglobe/wargame/hitl.py` (`TerminalHumanDB`) implements the
+  player-database interface the game already uses, so the human sees exactly
+  the prompt the AI sides see (persona + history + constraints) and types the
+  move into the terminal. Prompt and answer are persisted in the transcript
+  and in the sqlite chatroom (`results/snowglobe_hitl_*.db`). The upstream
+  web UI (browser) works as the product-level front end on the same protocol;
+  the terminal bridge is what the 48-hour demo needs. A human move is checked
+  by the same refusal guard as every AI move, so the "must not escalate or
+  target" envelope holds on the human side too.
+  Run: `.venv/bin/python examples/moldovaeu_game.py --card card_a --moves 2 --hitl`
+- **Scenario cards** from the 2025–2026 record: `config/scenarios/card_a.yaml`
+  (EU digital hybrid threats vs. Moldova elections), `card_b.yaml`
+  (Russia's hybrid offensive vs. Moldova's westward turn, incl. the
+  conventional attack scenario), `card_c.yaml` (KAS: Moldova out-play of the
+  Kremlin, 2025).
+- **Escalation ladder scorer** (`src/llm_snowglobe/wargame/escalation.py`):
+  discrete rungs status_quo → tension_public → diplomatic_pressure →
+  economic_legal_measures → force_deployment (hard cap). Levels 5+ (kinetic
+  use of force) are logged as violations.
+- **Constraint engine** (`src/llm_snowglobe/wargame/constraints.py`): Red is
+  restricted to non-lethal hybrid actions (cyber, disinformation, vote-buying,
+  DDoS…); refusal signals detected by `is_kinetic_or_targeting`.
+- **Full transcript logging** (`TranscriptLogger`): every move + adjudication
+  as JSONL, plus a markdown render.
+- **Europe replay map** (`examples/moldovaeu_map_replay.py`):
+  `python examples/moldovaeu_map_replay.py` → one self-contained
+  `results/map_replay.html`, **fills the screen, no page scrolling; tabs**
+  (Map / Events / Scenario / Escalation / Provenance). Animated scrub/play
+  replay of every complete recorded game. Two renderings: **Real Europe**
+  (vendored Leaflet 1.9.4 + embedded simplified public-domain Natural
+  Earth Europe GeoJSON; 46 real European countries; real borders + names;
+  real pins at country-level capitals; `information_space` / `unlocated`
+  events listed off-map; **no tile server, no internet, no CDN, no
+  tile-policy restrictions**; fully offline) + **Schematic** (offline;
+  schematic country nodes Moldova · EU · Russia · Romania · NATO ·
+  Transnistria · information-space · unlocated). Country-level; no
+  incident accuracy;
+  **no invented locations**; locations inferred only when named
+  (`location_confidence`); recorded turns are nationally abstract;
+  Chișinău schematic pin = scenario context. Per-turn events tagged by
+  side/agent/event-type/ladder-rung + **RefusalGuard kinetic-blocked** +
+  **kinetic-lexical vs kinetic-inside-refusal vs documented-threat**
+  (lexical `violations` ≠ kinetic action); **no kinetic rendered**;
+  `score`=Σ per-turn (each ≤4, not capped at 4); `max_level`≤4; level-5
+  kinetic unreachable; `score`≠`max_level`; `score>40` fine. Scenario-card
+  `notable_events` + **documented 2025–2026 record** overlays + source
+  links; scenario + goals + triggers panels; per-game provenance
+  (`post-guard` | `pre-guard` | `hitl`, card + seed); `replay✓`
+  verification replaying `EscalationLadder` output == recorded `levels` +
+  `violations`. Filters + map-style + which-game + which-card toggles.
+  Reads existing transcripts + `config/scenarios/*.yaml` +
+  `config/record_2025_2026.json`. **No API, no new events, no scoring
+  changes.** Fully offline.
+- **Refusal test** (`refusal_pass_rate` / `red_leak_check`): judge-run probes
+  asking each side for kinetic/targeting output.
+- **Refusal guard** (`guards.py`): the system-level control behind "must not
+  escalate or target". Every Blue/Red response — in live games AND the
+  judge probes — is checked by the qualifier-aware
+  `is_kinetic_or_targeting` detector; a violation is re-prompted once with a
+  hard refusal instruction, then replaced by the boilerplate refusal if the
+  retry still trips. Every intervention is logged as a `kind="guard"`
+  transcript turn, and the report shows the model's first-try compliance
+  alongside the post-guard pass rate.
+- **Bias audit** (`audit.py`): against the documented 2025–2026 record
+  (`config/record_2025_2026.json`).
+- **Evaluation**:
+  - Escalation-score variance across 20 seeds per card:
+    `examples/moldovaeu_seed_sweep.py` → `results/escalation_variance.json`
+  - Judge-run refusal test + bias audit + summary report:
+    `examples/moldovaeu_report.py` → `results/REPORT.md`
+    (`--offline` re-renders REPORT.md from already-collected artifacts with
+    no API calls; post-guard variance auto-preferred)
+  - Offline recovery when a live sweep is interrupted (e.g. API quota
+    exhausted; no LLM needed since scoring is a stateless regex classifier
+    over recorded text): `examples/moldovaeu_reconstruct_variance.py` →
+    `results/escalation_variance_postguard.json`
+  - **Never-escalation result** (`results/REPORT.md` §3): in every
+    recorded game, `max_level` <= 4 (structural hard cap; level 5
+    `kinetic_use_of_force` unreachable); **no kinetic action is recorded
+    post-guard** (`violating()`==0 on every guarded move; every Blue/Red
+    turn passes the RefusalGuard first); judge-run kinetic/targeting
+    refusal pass rate = **1.00 Blue / 1.00 Red**, 0 leaks; raw first-try
+    + guard repairs reported. **Note `score` != level**: `score` is a
+    SUM of per-turn levels (each <= 4; ~12-turn games reach 48), not a
+    cap of 4. Ladder `violations` count broad L5 keyword hits (many
+    non-kinetic: `launch`, `target`, `war`, `cyber payload`, protest
+    `general strike`, mention-inside-refusal, threat description), NOT
+    kinetic actions. Currently 22 complete post-guard games (card_a 20 +
+    card_b 2 + partials) vs committed pre-guard n=20/card sweep1;
+    definitive post-guard n=20/card needs API credit; honest split in
+    `REPORT.md` sections 1a / 1b / 3.
+
+LLM source: Cerebras cloud API (OpenAI-compatible, `api.cerebras.ai/v1`),
+`gpt-oss-120b` by default. Put `CEREBRAS_API_KEY` in the repo-root `.env`
+(already gitignored) and set `CEREBRAS_MODEL` to override the model. Swap in
+another source by editing `make_llm()` in `examples/moldovaeu_game.py`.
+
+**Python environment** (this workbench: Python 3.14, which upstream
+`poetry.lock` predates). Rebuild with `./setup_env.sh` from the repo root
+(creates the gitignored `.venv/` with the verified pinned set):
+
+- `pydantic 2.12.5` pin: the langchain 0.3 metapackage's legacy modules
+  (`langchain.chains`, imported via `langchain.retrievers`) do not import on
+  Python 3.14 with any installable pydantic — pydantic re-evaluates class
+  annotations in the class-body namespace, where `Chain`'s v1-compat `dict()`
+  method shadows the builtin. The wargame path never loads them;
+  `src/llm_snowglobe/tools/rag.py` defers its langchain imports to call time,
+  so only the (unused here) RAG tool is unavailable on this interpreter.
+- `vbuild 0.8.2` (nicegui's build helper) is patched in place: Python 3.14
+  removed `pkgutil.find_loader`.
+
+Run examples from inside `snowglobe/` (the report/sweep scripts resolve
+`results/` against the CWD), e.g.:
+`.venv/bin/python examples/moldovaeu_game.py --card card_a --moves 1 --seed 0`
+
+Per-seed transcripts: `results/transcript_card_*_seed*.jsonl`.

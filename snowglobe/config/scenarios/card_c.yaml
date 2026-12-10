@@ -1,0 +1,30 @@
+card: card_c
+title: "Hybrid War Is Physics: How Moldova Out-Played the Kremlin in 2025 (KAS Report)"
+sources:
+  - "KAS Report 1: Hybrid War Is Physics — How Moldova Out-Played the Kremlin in 2025"
+  - "https://gjia.georgetown.edu/science-technology/how-the-eu-rewrote-its-cyber-diplomacy-playbook-in-moldovas-2025-elections"
+scenario: |
+  Across 2024 and 2025, Russia orchestrated a massive, sustained hybrid
+  campaign against Moldova's democracy — including mass voter bribery,
+  disinformation, cyber attacks and violent actions aimed at
+  destabilization. Moldovan leaders answered with "Defensive Democracy":
+  mobilizing legal powers to reject illegitimate actions, while pro-EU
+  political forces out-campaigned pro-Russian forces. Key detail:
+  investigative journalism created the enabling atmosphere.
+  Blue side: Moldova (Blue Alpha).
+  Blue side: the EU (Blue Beta).
+  Red side: Russian hybrid actors, non-lethal.
+  White side: human operator, optional (Human White).
+goals:
+  blue_moldova: "Defend the pro-EU political path: legal coercion of illicit actors, out-campaigning, and civic/institutional resilience."
+  blue_eu: "Model for other candidate countries: investigative journalism plus legal coercion plus resilience; EU guidance for wargames."
+  red: "Target hybrid campaigns: disinformation, rented problems, tried to blur pro-EU narratives while keeping the social order unstable. No kinetic actions."
+notable_events:
+  - date: "2024-2025"
+    actor: "Russian actors"
+    type: "hybrid_campaign_against_moldova"
+    summary: "Mass voter bribery networks, DDoS attacks, cyber attacks, disinformation, paid protests — a broad hybrid package aimed at destabilizing Moldova."
+  - date: "2025-xx-xx"
+    actor: "Moldovan government, pro-EU parties, civic groups, investigative journalists"
+    type: "defensive_democracy_response"
+    summary: "Legal coercion of illicit actors plus a pro-EU political out-campaign, supported by investigative journalism."

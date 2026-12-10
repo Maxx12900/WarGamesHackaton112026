@@ -14,20 +14,6 @@
 #   See the License for the specific language governing permissions and
 #   limitations under the License.
 
-import langchain.prompts
-import langchain.storage
-import langchain.retrievers
-import langchain_text_splitters
-import langchain_core.documents
-import langchain_community.llms
-import langchain_community.embeddings
-import langchain_community.document_loaders
-import langchain_community.document_loaders.text
-import langchain_community.document_loaders.html
-import langchain.tools.retriever
-import langchain_core.tools
-
-
 def RAGTool(
     name,
     desc,
@@ -39,6 +25,17 @@ def RAGTool(
     count=None,
     level=1,
 ):
+    # Imports are deferred to call time: the langchain metapackage's
+    # legacy modules (langchain.retrievers -> langchain.chains) don't
+    # import under Python 3.14 + pydantic >= 2.12, and RAG is optional
+    # (not used by the wargame engine).
+    import langchain_community.document_loaders
+    import langchain_community.document_loaders.html
+    import langchain_community.document_loaders.text
+    import langchain_text_splitters
+    import langchain_core.vectorstores
+    import langchain.tools.retriever
+
     # Loader
     loader_choices = {
         "text": langchain_community.document_loaders.text.TextLoader,

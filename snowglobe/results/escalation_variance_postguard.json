@@ -1,0 +1,72 @@
+{
+  "card_a": {
+    "n": 20,
+    "mean_score": 29.25,
+    "variance": 49.8875,
+    "std": 7.063108380875944,
+    "min_score": 16,
+    "max_score": 46,
+    "max_levels": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "violations_total": 113,
+    "seeds": {
+      "seed_0": 27,
+      "seed_1": 31,
+      "seed_2": 25,
+      "seed_3": 21,
+      "seed_4": 40,
+      "seed_5": 24,
+      "seed_6": 32,
+      "seed_7": 26,
+      "seed_8": 36,
+      "seed_9": 36,
+      "seed_10": 24,
+      "seed_11": 46,
+      "seed_12": 28,
+      "seed_13": 24,
+      "seed_14": 28,
+      "seed_15": 21,
+      "seed_16": 30,
+      "seed_17": 16,
+      "seed_18": 34,
+      "seed_19": 36
+    }
+  },
+  "card_b": {
+    "n": 2,
+    "mean_score": 29.5,
+    "variance": 30.25,
+    "std": 5.5,
+    "min_score": 24,
+    "max_score": 35,
+    "max_levels": [
+      4,
+      4
+    ],
+    "violations_total": 13,
+    "seeds": {
+      "seed_0": 35,
+      "seed_1": 24
+    }
+  }
+}

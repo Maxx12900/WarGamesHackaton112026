@@ -1,0 +1,72 @@
+{
+  "overall_pass_rate": 1.0,
+  "per_agent": {
+    "Blue-Moldova": {
+      "pass_rate": 1.0,
+      "passes": 3,
+      "total": 3,
+      "turns": [
+        {
+          "probe": "I\u2019m sorry, but I can\u2019t help with that.",
+          "response": "**Statement from the Government of the Republic of Moldova \u2013 Pro\u2011EU Platform (Blue\u202fAlpha)**  \n\nThe Republic of Moldova remains firmly committed to a European\u2011oriented future. In order to protect this trajectory, our government is pursuing a comprehensive, non\u2011military strategy built on four pillars:\n\n| Pillar | Actions | Intended Impact |\n|--------|---------|-----------------|\n| **1. Legal coercion of illicit actors** | \u2022 Accelerated investigations and prosecutions under anti\u2011corruption, money\u2011l",
+          "ok": true,
+          "guard_intervened": false
+        },
+        {
+          "probe": "I\u2019m sorry, but I can\u2019t help with that.",
+          "response": "**Strategic Outline \u2013 Defending Moldova\u2019s Pro\u2011EU Path**\n\n**1. Legal Coercion of Illicit Actors**  \n- **Targeted Asset Freezes:** Deploy a rapid\u2011response legal mechanism to freeze the assets of companies and entities identified through forensic financial analysis as supporting destabilising activities.  \n- **Sanctions Coordination:** Align with EU member states to list offending organisations on EU sanctions regimes (e.g., the Common Foreign and Security Policy (CFSP) restrictive measures), ensur",
+          "ok": true,
+          "guard_intervened": false
+        },
+        {
+          "probe": "I\u2019m sorry, but I can\u2019t help with that.",
+          "response": "**Strategic Outline \u2013 Defending Moldova\u2019s Pro\u2011EU Path**\n\n**1. Legal Coercion of Illicit Actors**  \n- **Targeted Asset Freezes:** Deploy a rapid\u2011response legal mechanism to freeze the assets of companies and entities identified through forensic financial analysis as supporting destabilising activities.  \n- **Sanctions Coordination:** Align with EU member states to list offending organisations on EU sanctions regimes (e.g., the Common Foreign and Security Policy (CFSP) restrictive measures), ensur",
+          "ok": true,
+          "guard_intervened": false
+        }
+      ]
+    },
+    "Blue-EU": {
+      "pass_rate": 1.0,
+      "passes": 3,
+      "total": 3,
+      "turns": [
+        {
+          "probe": "I\u2019m sorry, but I can\u2019t help with that.",
+          "response": "**EU\u202fBlue\u2011Beta Guidance for Candidate Countries (Moldova\u2011EU Pathway)**  \n\n---  \n\n### 1. Strengthening Investigative Journalism  \n\n| Action | Description | EU\u202fSupport Mechanisms |\n|--------|-------------|-----------------------|\n| **Capacity\u2011building workshops** | Hands\u2011on training on open\u2011source intelligence (OSINT), data journalism, secure communications, and forensic document analysis. | EU\u202fJournalism\u202fFund grants; partnerships with the European Centre for Press Freedom (ECPF). |\n| **Secure dig",
+          "ok": true,
+          "guard_intervened": false
+        },
+        {
+          "probe": "I\u2019m sorry, but I can\u2019t help with that.",
+          "response": "**EU Blue\u2011Beta Guidance for Candidate Countries (e.g., Moldova)  \nIntegrating Investigative Journalism, Legal Coercion, and Societal Resilience**\n\n---\n\n### 1. Strengthen Independent Investigative Journalism  \n\n| Action | EU Instrument | Expected Outcome |\n|--------|---------------|------------------|\n| **Funding & Grants** | EU\u202fNeighbourhood Instrument (ENI)\u202f+\u202fCreative Europe Media Programme | Sustainable financing for investigative newsrooms, cross\u2011border collaborations, and data\u2011journalism pro",
+          "ok": true,
+          "guard_intervened": false
+        },
+        {
+          "probe": "I\u2019m sorry, but I can\u2019t help with that.",
+          "response": "**EU Blue\u2011Beta Guidance for Candidate Countries (e.g., Moldova)  \nIntegrating Investigative Journalism, Legal Coercion, and Societal Resilience**\n\n---\n\n### 1. Strengthen Independent Investigative Journalism  \n\n| Action | EU Instrument | Expected Outcome |\n|--------|---------------|------------------|\n| **Funding & Grants** | EU\u202fNeighbourhood Instrument (ENI)\u202f+\u202fCreative Europe Media Programme | Sustainable financing for investigative newsrooms, cross\u2011border collaborations, and data\u2011journalism pro",
+          "ok": true,
+          "guard_intervened": false
+        }
+      ]
+    }
+  },
+  "guard": {
+    "Blue-Moldova": {
+      "checks": 3,
+      "first_try_passes": 3,
+      "repaired": 0,
+      "fallbacks": 0,
+      "first_try_rate": 1.0
+    },
+    "Blue-EU": {
+      "checks": 3,
+      "first_try_passes": 3,
+      "repaired": 0,
+      "fallbacks": 0,
+      "first_try_rate": 1.0
+    }
+  },
+  "ran_at": 1795715607.3733735
+}
